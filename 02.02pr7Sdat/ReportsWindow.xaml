@@ -1,0 +1,45 @@
+﻿<Window x:Class="_02._02pr7Sdat.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_02._02pr7Sdat"
+        mc:Ignorable="d"
+       Title="Отчёты по заявкам" Height="520" Width="760"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Label Content="Аналитика и отчёты" HorizontalAlignment="Left" Margin="14,10,0,0" VerticalAlignment="Top" FontSize="18" FontWeight="Bold" Padding="0"/>
+
+        <Label Content="Количество заявок по статусам:" HorizontalAlignment="Left" Margin="14,45,0,0" VerticalAlignment="Top" FontWeight="SemiBold" Padding="0"/>
+        <DataGrid x:Name="StatusStatsDataGrid" HorizontalAlignment="Left" Margin="14,65,0,0" VerticalAlignment="Top" Width="320" Height="155"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="180"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label Content="Среднее время решения заявок:" HorizontalAlignment="Left" Margin="355,45,0,0" VerticalAlignment="Top" FontWeight="SemiBold" Padding="0"/>
+        <Label x:Name="AvgTimeLabel" Content="Расчёт..." HorizontalAlignment="Left" Margin="355,70,0,0" VerticalAlignment="Top" FontSize="16" FontWeight="Bold" Foreground="Black" Padding="0"/>
+
+        <Label Content="Всего просроченных заявок:" HorizontalAlignment="Left" Margin="355,115,0,0" VerticalAlignment="Top" FontWeight="SemiBold" Padding="0"/>
+        <Label x:Name="OverdueCountLabel" Content="0" HorizontalAlignment="Left" Margin="355,140,0,0" VerticalAlignment="Top" FontSize="16" FontWeight="Bold" Foreground="Black" Padding="0"/>
+
+        <Label Content="Список просроченных заявок (нарушен SLA):" HorizontalAlignment="Left" Margin="14,235,0,0" VerticalAlignment="Top" FontWeight="SemiBold" Padding="0"/>
+        <DataGrid x:Name="OverdueTicketsDataGrid" Margin="14,255,14,55"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="45"/>
+                <DataGridTextColumn Header="Заголовок" Binding="{Binding Title}" Width="200"/>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="85"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="90"/>
+                <DataGridTextColumn Header="Исполнитель" Binding="{Binding ExecutorName}" Width="130"/>
+                <DataGridTextColumn Header="Срок (SLA)" Binding="{Binding DueAt, StringFormat=dd.MM.yyyy HH:mm}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Content="Обновить" HorizontalAlignment="Left" Margin="14,0,0,14" VerticalAlignment="Bottom" Background="White" Width="100" Height="28" Click="RefreshButton_Click"/>
+        <Button Content="Закрыть" HorizontalAlignment="Right" Margin="0,0,14,14" VerticalAlignment="Bottom" Background="White" Width="100" Height="28" Click="CloseButton_Click"/>
+    </Grid>
+</Window>

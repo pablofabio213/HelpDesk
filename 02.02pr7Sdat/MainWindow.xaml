@@ -1,0 +1,53 @@
+﻿<Window x:Class="_02._02pr7Sdat.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_02._02pr7Sdat"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="460" Width="1260">
+    <Grid>
+        <DataGrid x:Name="TicketsDataGrid" Margin="0,42,0,0" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True" 
+                  CanUserAddRows="False"
+                  MouseDoubleClick="TicketsDataGrid_MouseDoubleClick" 
+                  Loaded="TicketsDataGrid_Loaded">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Автор" Binding="{Binding AuthorName}" Width="120"/>
+                <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentName}" Width="150"/>
+                <DataGridTextColumn Header="Исполнитель" Binding="{Binding ExecutorName}" Width="120"/>
+                <DataGridTextColumn Header="Заголовок" Binding="{Binding Title}" Width="150"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="260"/>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="85"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="90"/>
+                <DataGridTextColumn Header="Дата создания" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="115"/>
+                <DataGridTextColumn Header="Срок закрытия" Binding="{Binding DueAt, StringFormat=dd.MM.yyyy HH:mm}" Width="115"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        
+        <Label Content="Статус:" HorizontalAlignment="Left" Margin="0,6,0,0" VerticalAlignment="Top"/>
+        <ComboBox x:Name="FilterComboBox" HorizontalAlignment="Left" Margin="50,8,0,0" VerticalAlignment="Top" Width="105"/>
+
+        <Label Content="Приоритет:" HorizontalAlignment="Left" Margin="160,6,0,0" VerticalAlignment="Top"/>
+        <ComboBox x:Name="PriorityFilterComboBox" HorizontalAlignment="Left" Margin="232,8,0,0" VerticalAlignment="Top" Width="95"/>
+
+      
+        <Label Content="Исполнитель:" HorizontalAlignment="Left" Margin="332,6,0,0" VerticalAlignment="Top"/>
+        <ComboBox x:Name="EmployeeFilterComboBox" HorizontalAlignment="Left" Margin="418,8,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="LastName" SelectedValuePath="Id"/>
+
+   
+        <Label Content="С:" HorizontalAlignment="Left" Margin="543,6,0,0" VerticalAlignment="Top"/>
+        <DatePicker x:Name="DateFromPicker" HorizontalAlignment="Left" Margin="565,7,0,0" VerticalAlignment="Top" Width="105"/>
+        <Label Content="По:" HorizontalAlignment="Left" Margin="673,6,0,0" VerticalAlignment="Top"/>
+        <DatePicker x:Name="DateToPicker" HorizontalAlignment="Left" Margin="700,7,0,0" VerticalAlignment="Top" Width="105"/>
+
+     
+        <Button x:Name="SeadchFulterButton" Content="Применить" HorizontalAlignment="Left" Margin="815,8,0,0" VerticalAlignment="Top" Background="White" Height="22" Width="85" Click="SeadchFulterButton_Click"/>
+        <Button x:Name="ResetFulterButton" Content="Сбросить" HorizontalAlignment="Left" Margin="905,8,0,0" VerticalAlignment="Top" Background="White" Height="22" Width="80" Click="ResetFulterButton_Click"/>
+        <Button x:Name="CreatedTicketsButton" Content="Создать заявку" HorizontalAlignment="Left" Margin="990,8,0,0" VerticalAlignment="Top" Background="White" Height="22" Width="89" Click="CreatedTicketsButton_Click"/>
+        <Button x:Name="ReportsButton" Content="Отчёты" HorizontalAlignment="Left" Margin="1175,8,0,0" VerticalAlignment="Top" Background="White" Height="22" Width="80" Click="ReportsButton_Click"/>
+        <Button x:Name="ChangeStatusButton" Content="Сменить статус" HorizontalAlignment="Left" Margin="1084,8,0,0" VerticalAlignment="Top" Height="22" Width="86" Background="White" Click="ChangeStatusButton_Click"/>
+    </Grid>
+</Window>
